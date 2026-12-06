@@ -1,0 +1,24 @@
+[package]
+name = "intrinsic"
+version = "0.2.0"
+edition.workspace = true
+license = "MIT"
+authors.workspace = true
+description = "Intrinsic triangulations kept exact over their input, and path networks pulled taut into geodesics without crossings (FlipOut)"
+repository.workspace = true
+keywords = ["intrinsic", "triangulation", "geodesic", "mesh", "flipout"]
+categories = ["graphics", "mathematics", "algorithms"]
+
+[dependencies]
+nalgebra.workspace = true
+dashu-base.workspace = true
+dashu-int.workspace = true
+rustc-hash.workspace = true
+serde = { version = "1.0", features = ["derive"], optional = true }
+
+[features]
+# (`Location` serializable.)
+serde = ["dep:serde"]
+
+[dev-dependencies]
+ordered-float.workspace = true

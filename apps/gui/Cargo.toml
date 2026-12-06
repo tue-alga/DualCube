@@ -1,0 +1,78 @@
+[package]
+name = "gui"
+version = "0.1.0"
+edition = "2024"
+license.workspace = true
+
+[dependencies]
+clap.workspace = true
+mimalloc.workspace = true
+rustc-hash.workspace = true
+dualcube.workspace = true
+dualcube-io.workspace = true
+mehsh = { workspace = true, features = ["bevy"] }
+
+bevy = { workspace = true, features = [
+    # Core
+    "std",
+    "multi_threaded",
+    # Window and input
+    "bevy_log",
+    "bevy_window",
+    "bevy_winit",
+    "x11",
+    "bevy_input_focus",
+    "keyboard",
+    "mouse",
+    # Rendering
+    "bevy_asset",
+    "bevy_render",
+    "bevy_core_pipeline",
+    "bevy_camera",
+    "bevy_image",
+    "png", # screenshots (`--screenshot`)
+    "bevy_mesh",
+    "bevy_light",
+    "bevy_pbr",
+    "bevy_shader",
+    # Gizmos and mesh picking
+    "bevy_gizmos",
+    "bevy_gizmos_render",
+    "bevy_picking",
+    "mesh_picking",
+    # Bevy UI (needed by bevy_egui)
+    "bevy_ui",
+    "bevy_ui_render",
+] }
+
+bevy_egui = "0.43.0-rc.1"
+anyhow.workspace = true
+colorous = "1.0.16"
+rfd = "0.17.2"
+
+# Our own Bevy plugins (their repositories are github.com/maximsnoep/bevy-*).
+bevy-orbit-camera = "0.4"
+bevy-axes-gizmo = "0.4"
+bevy-toon = "0.4"
+bevy-wicon = "0.20"
+
+# Windows desktop backend; the usage of the CPU and the memory (see `diagnostics.rs`) and the priority of the threads
+# that draw the frames (see `prioritize_thread`).
+[target.'cfg(windows)'.dependencies]
+bevy = { workspace = true, features = ["raw_vulkan_init"] }
+windows-sys = { version = "0.61.2", features = [
+    "Win32_Foundation",
+    "Win32_System_ProcessStatus",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+] }
+
+# The usage of the CPU and the memory elsewhere (see `diagnostics.rs`).
+[target.'cfg(not(windows))'.dependencies]
+sysinfo = "0.39.6"
+
+[dev-dependencies]
+dualcube-tests.workspace = true
+
+[lints]
+workspace = true

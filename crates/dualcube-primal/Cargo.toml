@@ -1,0 +1,19 @@
+[package]
+name = "dualcube-primal"
+version = "0.1.0"
+edition = "2024"
+license.workspace = true
+
+
+[dependencies]
+dualcube-dual.workspace = true
+mehsh.workspace = true
+faer.workspace = true
+orx-parallel.workspace = true
+fastar.workspace = true
+rand.workspace = true
+serde = { workspace = true, features = ["rc", "derive"] }
+thiserror.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,18 @@
+[package]
+name = "cli"
+version = "0.1.0"
+edition = "2024"
+license.workspace = true
+
+[dependencies]
+mimalloc.workspace = true
+dualcube.workspace = true
+dualcube-io.workspace = true
+
+tracing.workspace = true
+tracing-subscriber = { workspace = true, features = ["fmt"] }
+anyhow.workspace = true
+clap.workspace = true
+
+[lints]
+workspace = true

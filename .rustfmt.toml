@@ -1,0 +1,10 @@
+max_width = 500
+use_small_heuristics = "Max"
+fn_params_layout = "Compressed"
+reorder_imports = true
+reorder_modules = true
+merge_derives = true
+remove_nested_parens = true
+use_field_init_shorthand = true
+use_try_shorthand = true
+newline_style = "Unix"

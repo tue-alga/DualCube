@@ -1,0 +1,27 @@
+[package]
+name = "dualcube-dual"
+version = "0.1.0"
+edition = "2024"
+license.workspace = true
+
+[dependencies]
+bimap.workspace = true
+mehsh = { workspace = true, features = ["obj"] }
+nalgebra.workspace = true
+ordered-float = "5.0.0"
+# `rayon-core`: lets orx-parallel computations run on the pools of `types::parallel` (`.with_pool(pool())`).
+orx-parallel = { workspace = true, features = ["rayon-core"] }
+petgraph.workspace = true
+rayon-core = "1.13.0"
+rustc-hash.workspace = true
+fastar.workspace = true
+pathfinding.workspace = true
+rand.workspace = true
+serde = { workspace = true, features = ["rc", "derive"] }
+slotmap.workspace = true
+spade.workspace = true
+robust.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true

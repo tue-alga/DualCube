@@ -1,0 +1,28 @@
+[package]
+name = "dualcube-tests"
+version = "0.1.0"
+edition = "2024"
+license.workspace = true
+description = "The tests of the workspace, and the test meshes of all tests (from the tue-alga/meshes dataset)."
+publish = false
+
+[dev-dependencies]
+anyhow.workspace = true
+bitcode.workspace = true
+cli = { path = "../apps/cli" }
+dualcube.workspace = true
+dualcube-dual.workspace = true
+rmp-serde = "1.3.0"
+serde = { workspace = true, features = ["derive"] }
+dualcube-io.workspace = true
+faer.workspace = true
+mehsh = { workspace = true, features = ["obj"] }
+serde_json = "1"
+skeleton.workspace = true
+skeleton-numerics.workspace = true
+slotmap.workspace = true
+tracing-subscriber = { workspace = true, features = ["env-filter"] }
+zstd.workspace = true
+
+[lints]
+workspace = true
