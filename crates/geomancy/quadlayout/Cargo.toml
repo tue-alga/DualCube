@@ -1,0 +1,19 @@
+[package]
+name = "quadlayout"
+version = "0.1.0"
+edition.workspace = true
+repository.workspace = true
+license = "MIT"
+authors.workspace = true
+description = "Quad layouts on triangle meshes: the layout, its exact cut of the surface, and harmonic maps of its patches"
+keywords = ["quad", "layout", "parametrization", "mesh", "geometry"]
+categories = ["graphics", "mathematics", "algorithms"]
+
+[dependencies]
+mehsh = { workspace = true, features = ["obj"] }
+fastar.workspace = true
+nalgebra.workspace = true
+faer.workspace = true
+spade = "2.15"
+rayon.workspace = true
+rustc-hash.workspace = true

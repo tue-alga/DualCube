@@ -1,0 +1,17 @@
+[package]
+name = "relayout"
+version = "0.1.0"
+edition.workspace = true
+repository.workspace = true
+license = "MIT"
+authors.workspace = true
+description = "Embedding optimization of quad layouts on triangle meshes: exact cuts, sparse harmonic maps, and relocation by joint parametrization (no autograd)"
+keywords = ["layout", "quad", "parametrization", "mesh", "geometry"]
+categories = ["graphics", "mathematics", "algorithms"]
+
+[dependencies]
+quadlayout.workspace = true
+mehsh = { workspace = true, features = ["obj"] }
+fastar.workspace = true
+nalgebra.workspace = true
+rayon.workspace = true

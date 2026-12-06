@@ -1,5 +1,16 @@
+# Build output: `.target` with the local `.cargo/config.toml`, `target` without it.
 /target
-/out/*
-!/out/examples
+/.target
 
-.cargo/config.toml
+# Local tool state.
+/.cargo
+/.profiles
+
+# Benchmark sessions (results, solutions, figures; see `dualcube_io::benchmark`).
+/.benchmarks
+
+# Generated figures and study notes.
+/.figures
+
+# Dataset runs (see scripts/dataset-run).
+/runs

@@ -1,41 +1,186 @@
 [workspace]
 resolver = "3"
 members = [
-    "dualcube/core",
-    # "dualcube-cli",
-    "dualcube/gui",
-    "utils/mehsh",
-    "utils/grapff",
+    "crates/dualcube",
+    "crates/dualcube-dual",
+    "crates/dualcube-io",
+    "crates/dualcube-primal",
+    "crates/mesher-quad",
+    "crates/skeleton",
+    "crates/skeleton-numerics",
+    "tests",
+    "apps/cli",
+    "apps/gui",
+    "crates/geomancy/fastar",
+    "crates/geomancy/intrinsic",
+    "crates/geomancy/mehsh",
+    "crates/geomancy/quadlayout",
+    "crates/geomancy/relayout",
 ]
+exclude = ["vendor"]
 
+# The license of every crate (see LICENSE).
+[workspace.package]
+license = "MIT"
+edition = "2024"
+authors = ["Snoep <maxim@snoep.io>"]
+repository = "https://github.com/maximsnoep/geomancy"
+
+[workspace.dependencies]
+# This workspace.
+dualcube = { path = "crates/dualcube" }
+dualcube-dual = { path = "crates/dualcube-dual" }
+dualcube-io = { path = "crates/dualcube-io" }
+dualcube-primal = { path = "crates/dualcube-primal" }
+mesher-quad = { path = "crates/mesher-quad" }
+dualcube-tests = { path = "tests" }
+skeleton = { path = "crates/skeleton" }
+skeleton-numerics = { path = "crates/skeleton-numerics" }
+
+# Our own geometry crates.
+fastar = { path = "crates/geomancy/fastar", version = "0.1" }
+intrinsic = { path = "crates/geomancy/intrinsic", version = "0.2" }
+mehsh = { path = "crates/geomancy/mehsh", version = "0.1" }
+quadlayout = { path = "crates/geomancy/quadlayout", version = "0.1" }
+relayout = { path = "crates/geomancy/relayout", version = "0.1" }
+
+anyhow = "1.0.71"
+bevy = { version = "0.20.0", default-features = false }
+bimap = { version = "0.6.3", features = ["serde"] }
+bitcode = "0.6.6"
+bvh = "0.12.0"
+clap = { version = "4.5", features = ["derive"] }
+dashu-base = "0.6.1"
+dashu-int = "0.6.2"
+dashu-ratio = { version = "0.6.1", features = ["num-traits"] }
+faer = "0.24.0"
+itertools = "0.15.0"
+mimalloc = { version = "0.1", default-features = false }
+nalgebra = "0.34.0"
+ordered-float = "5.0"
+orx-parallel = "3.4.0"
+pathfinding = "4.14.0"
+petgraph = "0.8.2"
+rand = "0.10.1"
+rayon = "1.12"
+robust = "1.2.0"
+rustc-hash = "2.1.1"
+serde = { version = "1.0.219", features = ["rc"] }
+slotmap = { version = "1.0.7", features = ["serde"] }
+spade = "2.15.1"
+thiserror = "2.0.17"
+tobj = { version = "4.0.5", default-features = false, features = ["use_f64"] }
+tracing = "0.1.44"
+tracing-subscriber = "0.3.20"
+zstd = { version = "0.14.0", default-features = false }
+
+# faer 0.24.4 with a fix: its supernodal sparse QR solve read one block too far after a panel with fewer rows than columns.
+[patch.crates-io]
+faer = { path = "vendor/faer" }
+
+# Optimized and quick to rebuild (incremental): for iterating (`cargo rel`).
 [profile.release]
-codegen-units = 1
-debug = 0
-incremental = true
-lto = true
 opt-level = 3
+lto = false
+incremental = true
+codegen-units = 16
+debug = 0
 strip = "debuginfo"
 
+# The fastest runtime, slow to build (`cargo max`): whole-program optimization.
+[profile.max]
+inherits = "release"
+lto = "fat"
+codegen-units = 1
+incremental = false
+
+[profile.profiling]
+inherits = "release"
+codegen-units = 16
+debug = 2
+strip = false
+
+# Quickest to compile (`cargo dev`): algorithm/UI crates are not optimized, the dependencies are (they are compiled
+# once and cached).
 [profile.dev]
-codegen-units = 256
-debug = 0
-incremental = true
+opt-level = 0
 lto = false
-opt-level = 3
+incremental = true
+codegen-units = 16
+debug = 0
 strip = "debuginfo"
+
+[profile.dev.package."*"]
+opt-level = 3
+
+# Instantiate generic numerical kernels here, outside frequently edited algorithm crates.
+[profile.dev.package.skeleton-numerics]
+opt-level = 3
+
+[workspace.lints.rust]
+rust_2018_idioms = { level = "warn", priority = -1 }
+unnameable_types = "warn"
+unsafe_op_in_unsafe_fn = "warn"
+unused_lifetimes = "warn"
+unused_macro_rules = "warn"
+unused_qualifications = "warn"
 
 [workspace.lints.clippy]
-# cargo                           = { priority = -1, level = "warn"}
-complexity                      = { priority = -1, level = "warn"}
-    type_complexity = "allow"
-    too_many_arguments = "allow"
-correctness                     = { priority = -1, level = "warn"}
-# nursery                         = { priority = -1, level = "warn"}
-# pedantic                        = { priority = -1, level = "warn"}
-    missing_panics_doc = "allow"
-    missing_errors_doc = "allow"
-perf                            = { priority = -1, level = "warn"}
-# restriction                     = { priority = -1, level = "warn"}
-style                           = { priority = -1, level = "warn"}
-    excessive_precision = "allow"
-suspicious                      = { priority = -1, level = "warn"}
+bool_assert_comparison = "allow"
+branches_sharing_code = "allow"
+checked_conversions = "warn"
+collapsible_else_if = "allow"
+create_dir = "warn"
+dbg_macro = "warn"
+debug_assert_with_mut_call = "warn"
+doc_markdown = "warn"
+empty_enums = "warn"
+enum_glob_use = "warn"
+expl_impl_clone_on_copy = "warn"
+explicit_deref_methods = "warn"
+explicit_into_iter_loop = "warn"
+fallible_impl_from = "warn"
+filter_map_next = "warn"
+flat_map_option = "warn"
+float_cmp_const = "warn"
+fn_params_excessive_bools = "warn"
+if_same_then_else = "allow"
+implicit_clone = "warn"
+imprecise_flops = "warn"
+inconsistent_struct_constructor = "warn"
+inefficient_to_string = "warn"
+infinite_loop = "warn"
+invalid_upcast_comparisons = "warn"
+large_digit_groups = "warn"
+large_stack_arrays = "warn"
+large_types_passed_by_value = "warn"
+let_and_return = "allow"  # sometimes good to name what you are returning
+linkedlist = "warn"
+lossy_float_literal = "warn"
+macro_use_imports = "warn"
+mem_forget = "warn"
+mutex_integer = "warn"
+needless_continue = "allow"
+needless_for_each = "warn"
+negative_feature_names = "warn"
+path_buf_push_overwrite = "warn"
+ptr_as_ptr = "warn"
+rc_mutex = "warn"
+redundant_feature_names = "warn"
+ref_option_ref = "warn"
+rest_pat_in_fully_bound_structs = "warn"
+result_large_err = "allow"
+same_functions_in_if_condition = "warn"
+mod_module_files = "warn"
+semicolon_if_nothing_returned = "warn"
+str_to_string = "warn"
+string_add = "warn"
+string_add_assign = "warn"
+string_lit_as_bytes = "warn"
+todo = "warn"
+trait_duplication_in_bounds = "warn"
+uninlined_format_args = "warn"
+verbose_file_reads = "warn"
+wildcard_imports = "warn"
+zero_sized_map_values = "warn"
+

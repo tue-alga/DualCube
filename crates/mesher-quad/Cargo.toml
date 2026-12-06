@@ -1,0 +1,15 @@
+[package]
+name = "mesher-quad"
+version = "0.1.0"
+edition = "2024"
+license.workspace = true
+
+
+[dependencies]
+dualcube-primal.workspace = true
+dualcube-dual.workspace = true
+mehsh.workspace = true
+relayout.workspace = true
+
+[lints]
+workspace = true
