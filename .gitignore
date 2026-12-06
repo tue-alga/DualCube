@@ -12,5 +12,3 @@
 # Generated figures and study notes.
 /.figures
 
-# Dataset runs (see scripts/dataset-run).
-/runs
